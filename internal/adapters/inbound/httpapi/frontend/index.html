@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREEN-API Demo</title>
+    <script>
+      (() => {
+        const storageKey = "green-api-theme";
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+        let mode = "system";
+
+        try {
+          const savedMode = window.localStorage.getItem(storageKey);
+          if (savedMode === "light" || savedMode === "dark") {
+            mode = savedMode;
+          }
+        } catch {
+          mode = "system";
+        }
+
+        const resolvedTheme = mode === "system"
+          ? (mediaQuery.matches ? "dark" : "light")
+          : mode;
+
+        document.documentElement.dataset.themeMode = mode;
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.style.colorScheme = resolvedTheme;
+      })();
+    </script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="page-header">
+        <div>
+          <p class="page-kicker">GREEN-API Demo</p>
+          <h1 class="page-title">Управление методами</h1>
+        </div>
+
+        <section class="theme-switcher" aria-label="Настройки темы">
+          <span class="theme-switcher__label">Тема интерфейса</span>
+          <div class="theme-switcher__controls" role="group" aria-label="Выбор темы">
+            <button class="theme-option" data-theme-mode="system" type="button">
+              Авто
+            </button>
+            <button class="theme-option" data-theme-mode="light" type="button">
+              Светлая
+            </button>
+            <button class="theme-option" data-theme-mode="dark" type="button">
+              Темная
+            </button>
+          </div>
+          <p id="themeHint" class="theme-switcher__hint">
+            Следует системной теме
+          </p>
+        </section>
+      </header>
+
+      <section class="workspace">
+        <section class="controls" aria-label="GREEN-API methods">
+          <div class="block action-block">
+            <button data-action="getSettings" type="button">getSettings</button>
+            <button data-action="getStateInstance" type="button">
+              getStateInstance
+            </button>
+          </div>
+
+          <div class="block form-block">
+            <label class="field">
+              <span class="visually-hidden">Chat ID for message</span>
+              <input
+                id="messageChatId"
+                type="text"
+                placeholder="77771234567@c.us"
+              />
+            </label>
+            <label class="field">
+              <span class="visually-hidden">Message text</span>
+              <textarea
+                id="messageText"
+                rows="4"
+                placeholder="Hello World!"
+              ></textarea>
+            </label>
+            <button data-action="sendMessage" type="button">sendMessage</button>
+          </div>
+
+          <div class="block form-block">
+            <label class="field">
+              <span class="visually-hidden">Chat ID for file</span>
+              <input
+                id="fileChatId"
+                type="text"
+                placeholder="77771234567@c.us"
+              />
+            </label>
+            <label class="field">
+              <span class="visually-hidden">File URL</span>
+              <input
+                id="fileUrl"
+                type="url"
+                placeholder="https://my.site.com/img/horse.png"
+              />
+            </label>
+            <div class="compact-grid">
+              <label class="field">
+                <span class="visually-hidden">File name</span>
+                <input id="fileName" type="text" placeholder="horse.png" />
+              </label>
+              <label class="field">
+                <span class="visually-hidden">Caption</span>
+                <input id="fileCaption" type="text" placeholder="caption" />
+              </label>
+            </div>
+            <button data-action="sendFileByUrl" type="button">sendFileByUrl</button>
+          </div>
+        </section>
+
+        <section class="response-panel">
+          <div class="response-header">
+            <h2>Ответ</h2>
+            <span id="statusBadge" class="status status-idle">Готово</span>
+          </div>
+          <textarea
+            id="response"
+            class="response-output"
+            rows="24"
+            readonly
+            placeholder="[]"
+          ></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
